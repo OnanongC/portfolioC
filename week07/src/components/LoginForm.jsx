@@ -11,7 +11,7 @@ function LoginForm({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     // TODO Task 1: POST to /api/auth/login with email and password
-    setError(" ");
+    setError('');
     try {
       const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
@@ -29,7 +29,7 @@ function LoginForm({ onLogin }) {
     // TODO Task 1: console.log the token from the response
     // TODO Task 1: call onLogin(data.user) on success
     // TODO Task 1: call setError with a message on failure
-      console.log(data.token);
+      console.log('Token:', data.token);
       onLogin(data.user);
     } catch (err) {
       console.error(err);
@@ -58,9 +58,9 @@ function LoginForm({ onLogin }) {
           required
         />
         {/* TODO Task 1: show error message if error is set */}
-        {error && <p className="error">{error}</p>}
         <button type="submit">Login</button>
       </form>
+      {error && <p className="error">{error}</p>}
     </div>
   );
 }
