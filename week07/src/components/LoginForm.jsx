@@ -32,7 +32,7 @@ function LoginForm({ onLogin }) {
       console.log('Token:', data.token);
       onLogin(data.user);
     } catch (err) {
-      console.error('Error logging in:', err);
+      console.error(err);
       setError('An error occurred. Please try again.');
     }
   }
@@ -65,4 +65,4 @@ function LoginForm({ onLogin }) {
   );
 }
 
-export default LoginForm;
+export default LoginForm
