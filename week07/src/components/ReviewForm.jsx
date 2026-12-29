@@ -19,7 +19,7 @@ function ReviewForm({ onSubmit }) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ productTitle, reviewText, rating: Number(rating) }),
-    }),
+    })
   
 
   const data = await response.json()

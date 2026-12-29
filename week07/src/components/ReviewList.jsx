@@ -10,24 +10,25 @@ function ReviewList() {
   useEffect(() => {
     // TODO Task 3: fetch GET /api/reviews and store in state
     const fetchReviews = async () => {
-
+      try {
       const response = await fetch(`${API_URL}/api/reviews`);
       const data = await response.json();
-      if (response.ok) {
-        setReviews(data);
-      } else {
+      if (!response.ok) {
         throw new Error(data.message || 'Failed to load reviews');
       }
       const list = Array.isArray(data) ? data : (data.reviews ??[]);
       setReviews(list);
-    };
+    } catch (err) {
+      console.error('Error fetching reviews:', err);
+    }
+  };
 
-    fetchReviews();
+    fetchReviews()
   }, [])
 
   const handleNewReview = (review) => {
     // TODO Task 3: add review to local state
-    setReviews(r=>[...r, review])
+    setReviews((r) => [review, ...r]);
   }
 
   return (
@@ -35,6 +36,13 @@ function ReviewList() {
       <ReviewForm onSubmit={handleNewReview} />
       <div className="review-list">
         {/* TODO Task 3: map over reviews and render each one */}
+        {reviews.map((review) => (
+          <div key={review.id} className="review-item">
+            <h4>{review.productTitle}</h4>
+            <p>{review.reviewText}</p>
+            <p>Rating: {review.rating}</p>
+      </div>
+        ))}
       </div>
     </div>
   )
