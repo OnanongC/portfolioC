@@ -20,7 +20,6 @@ function ReviewForm({ onSubmit }) {
       },
       body: JSON.stringify({ productTitle, reviewText, rating: Number(rating) }),
     })
-  
 
   const data = await response.json()
     // TODO Task 4: if response.ok, call onSubmit with the review data
