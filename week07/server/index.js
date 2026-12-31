@@ -30,21 +30,39 @@ function authenticate(req, res, next) {
 
 // Stub: checks against seeded credentials so the error path works
 // TODO Task 1: replace this with real bcrypt + JWT logic
-const STUB_USERS = [
-  { id: 1, name: 'Alice', email: 'alice@example.com', password: 'password123' },
-  { id: 2, name: 'Bob',   email: 'bob@example.com',   password: 'password123' },
-]
 
 app.post('/api/auth/login', async (req, res) => {
+  try {
   const { email, password } = req.body
-  const user = STUB_USERS.find(u => u.email === email && u.password === password)
-  if (!user) {
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required' })
+  }
+
+  const user = await prisma.user.findUnique({ 
+    where: { email: email.trim().toLowerCase() }, 
+  })
+
+  if (!user || !user.passwordHash) {
     return res.status(401).json({ error: 'Invalid email or password' })
   }
-  res.json({
-    token: 'stub-token',
-    user: { id: user.id, name: user.name, email: user.email },
-  })
+
+  const isValidPassword = await bcrypt.compare(password, user.passwordHash)
+  if (!isValidPassword) {
+    return res.status(401).json({ error: 'Invalid email or password' })
+  }
+const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' })
+res.json({
+  token,
+  user: {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+  },
+})
+} catch (err) {
+  console.error('login error:', err)
+  res.status(500).json({ error: 'Failed to login' })
+}
 })
 
 // Stub: creates no user but returns the expected shape

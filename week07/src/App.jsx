@@ -22,14 +22,14 @@ function App() {
   if (!user) {
   return (
     <div className="app">
-      <loginForm onLogin={handleLogin} />
+      <LoginForm onLogin={handleLogin} />
       </div>
   )
 }
   return (
     <div className="app">
         <header className="app-header">
-          <span>Signed in as {user.email} || user.email</span>
+          <span>Signed in as {user.name} || {user.email}</span>
           <button type="button" onClick={handleLogout}>Logout</button>
         </header>
         <ReviewList />   
