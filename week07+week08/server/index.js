@@ -68,25 +68,81 @@ res.json({
 // Stub: creates no user but returns the expected shape
 // TODO Task 2: replace this with real bcrypt + Prisma logic
 app.post('/api/auth/register', async (req, res) => {
-  const { name, email } = req.body
-  res.json({
-    token: 'stub-token',
-    user: { id: 1, name, email },
+  try {
+  const { name, email, password } = req.body
+  
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'Name, email, and password are required' })
+  }
+
+  const normaliazedEmail = email.trim().toLowerCase()
+  const existingUser = await prisma.user.findUnique({ 
+    where: { email: normaliazedEmail },
   })
+
+  if (existingUser) {
+    return res.status(400).json({ error: 'User already exists' })
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10)
+  const user = await prisma.user.create({
+    data: {
+      name: name.trim(),
+      email: normaliazedEmail,
+      passwordHash: passwordHash,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+    },
+  })
+
+  const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' })
+  res.status(201).json({
+    token,
+    user,
+  })
+} catch (err) {
+  console.error('register error:', err)
+  res.status(500).json({ error: 'Failed to register' })
+}
 })
 
 // ── Review routes ─────────────────────────────────────────────────────────────
 
 // GET /api/reviews — returns all reviews from the database
 app.get('/api/reviews', async (req, res) => {
-  const reviews = await prisma.review.findMany({ orderBy: { createdAt: 'desc' } })
-  res.json(reviews)
-})
-
+    const reviews = await prisma.review.findMany({ 
+      orderBy: { createdAt: 'desc' } })
+      res.json(reviews)
+    })
+    
 // Stub: returns success without saving anything
 // TODO Task 3: replace this with prisma.review.create
-app.post('/api/reviews', async (req, res) => {
-  res.json({ success: true })
+app.post('/api/reviews', authenticate, async (req, res) => {
+  try {
+    const { productTitle, reviewText, rating } = req.body
+    const numberRating = Number(rating)
+    if (!productTitle || !reviewText || !numberRating.isNaN(numericRating)) {
+      return res
+      .status(400)
+      .json({ error: 'ProductTitle, reviewText, and rating are required' })
+    }
+    const review = await prisma.review.create({
+      data: {
+        productTitle: productTitle.trim(),
+        reviewText: reviewText.trim(),
+        rating: numberRating,
+        userId: req.user.id,
+      },
+    })
+
+    res.status(201).json(review)
+  } catch (err) {
+    console.error('create review error:', err)
+    res.status(500).json({ error: 'Failed to create review' })
+  }
 })
 
 // GET /api/reviews/:id — returns a single review by ID
