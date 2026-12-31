@@ -7,16 +7,18 @@ function ReviewForm({ onSubmit }) {
 
   const [productTitle, setProductTitle] = useState("")
   const [reviewText, setReviewText] = useState("")
-  const [rating, setRating] = useState(1)
+  const [rating, setRating] = useState('3')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    const token = sessionStorage.getItem('authToken')
     // TODO Task 4: POST to /api/reviews
     try {
     const response = await fetch(`${API_URL}/api/reviews`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
       },
       body: JSON.stringify({ productTitle, reviewText, rating: Number(rating) }),
     })
@@ -29,7 +31,7 @@ function ReviewForm({ onSubmit }) {
       // TODO Task 4: reset the form fields
       setProductTitle("")
       setReviewText("")
-      setRating(1)
+      setRating('3')
     }
   } catch (err) {
     console.error('Error submitting review:', err)
