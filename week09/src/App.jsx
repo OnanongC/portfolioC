@@ -1,11 +1,11 @@
 // Task 1: Import your question components and add state-based navigation
 // Task 2: Add a nav bar with one button per question
 import { useState } from 'react';
-import Q1 from './questions/Q1.jsx';
-import Q2 from './questions/Q2.jsx';
-import Q3 from './questions/Q3.jsx';
-import Q4 from './questions/Q4.jsx';
-import Q5 from './questions/Q5.jsx';
+import Q1 from '../questions/Q1.jsx';
+import Q2 from '../questions/Q2.jsx';
+import Q3 from '../questions/Q3.jsx';
+import Q4 from '../questions/Q4.jsx';
+import Q5 from '../questions/Q5.jsx';
 
 const QUESTION = {
   1: Q1,
