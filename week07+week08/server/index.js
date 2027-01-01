@@ -113,18 +113,18 @@ app.post('/api/auth/register', async (req, res) => {
 
 // GET /api/reviews — returns all reviews from the database
 app.get('/api/reviews', async (req, res) => {
+
     const reviews = await prisma.review.findMany({ 
       orderBy: { createdAt: 'desc' } })
       res.json(reviews)
     })
-    
 // Stub: returns success without saving anything
 // TODO Task 3: replace this with prisma.review.create
 app.post('/api/reviews', authenticate, async (req, res) => {
   try {
     const { productTitle, reviewText, rating } = req.body
     const numberRating = Number(rating)
-    if (!productTitle || !reviewText || !numberRating.isNaN(numericRating)) {
+    if (!productTitle || !reviewText || numberRating.isNaN(numericRating)) {
       return res
       .status(400)
       .json({ error: 'ProductTitle, reviewText, and rating are required' })
@@ -146,6 +146,7 @@ app.post('/api/reviews', authenticate, async (req, res) => {
 })
 
 // GET /api/reviews/:id — returns a single review by ID
+
 app.get('/api/reviews/:id', authenticate, async (req, res) => {
   const review = await prisma.review.findUnique({
     where: { id: parseInt(req.params.id) },

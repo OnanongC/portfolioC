@@ -29,7 +29,7 @@ function LoginForm({ onLogin }) {
     // TODO Task 1: console.log the token from the response
     // TODO Task 1: call onLogin(data.user) on success
     // TODO Task 1: call setError with a message on failure
-     sesstionStorage.setItem('authToken', data.token);
+     sessionStorage.setItem('authToken', data.token);
       onLogin(data.user);
     } catch (err) {
       console.error(err);
