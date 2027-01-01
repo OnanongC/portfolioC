@@ -20,7 +20,14 @@ async function saveToken(token) {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p className="todo">The security problem is that AsyncStorage is not encrypted. If the device
+  data or a backup is accessed, an attacker could read the JWT and use it to
+  access the user&apos;s account.
+    I would use <code>expo-secure-store</code> instead. It stores the token using
+  the iOS Keychain and Android Keystore. These are protected operating-system
+  storage systems, so they provide stronger protection for sensitive tokens
+  on both platforms.
+  </p>
       </div>
     </div>
   )
