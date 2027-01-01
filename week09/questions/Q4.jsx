@@ -33,7 +33,28 @@ export default function Q4() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p className="todo">In React Native, I would use FlatList instead of map because it is designed
+  for displaying lists efficiently. View replaces div, and Text replaces p,
+  strong, and small.</p>
+  <pre>
+  <code>{`import { FlatList, View, Text } from 'react-native';
+
+export default function ReviewList({ reviews }) {
+  return (
+    <FlatList
+      data={reviews}
+      keyExtractor={(item) => String(item.id)}
+      renderItem={({ item }) => (
+        <View>
+          <Text>{item.title}</Text>
+          <Text>{item.body}</Text>
+          <Text>Rating: {item.rating}/5</Text>
+        </View>
+      )}
+    />
+  );
+}`}</code>
+</pre>
       </div>
     </div>
   )
