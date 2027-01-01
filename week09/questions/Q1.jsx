@@ -20,13 +20,9 @@ export default function Q1() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-<p>
-  In React Native, I would use <code>View</code> as the container,
+<p className="todo">In React Native, I would use <code>View</code> as the container,
   <code>TextInput</code> instead of an HTML input, and
   <code>Pressable</code> or <code>Button</code> instead of a button.
-</p>
-
-<p>
   The input values would be controlled with React&apos;s <code>useState</code>.
   Because React Native does not have a form <code>onSubmit</code> event, I
   would call the login function from the button&apos;s <code>onPress</code>
